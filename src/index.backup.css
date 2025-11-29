@@ -1,0 +1,163 @@
+/* src/index.css */
+
+/* Global reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Helvetica Neue", Arial, sans-serif;
+    background-color: #f7f9f9;
+    /* light grey like Twitter/ChatGPT */
+    color: #0f1419;
+}
+
+/* App root */
+.app-root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 40px;
+}
+
+/* Navigation */
+.nav {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #1d9bf0, #9333ea);
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-link {
+    border: none;
+    background: transparent;
+    color: #536471;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    color: #0f1419;
+}
+
+.nav-cta {
+    border: none;
+    cursor: pointer;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background-color: #0f1419;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Hero */
+.hero-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-card {
+    width: 100%;
+    max-width: 720px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.06);
+    padding: 40px 32px 32px;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    color: #536471;
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.primary-btn {
+    border: none;
+    cursor: pointer;
+    padding: 12px 28px;
+    border-radius: 999px;
+    background-color: #1d9bf0;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    filter: brightness(1.05);
+}
+
+.hero-caption {
+    font-size: 13px;
+    color: #536471;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+    .hero-card {
+        padding: 28px 20px 24px;
+    }
+
+    .hero-title {
+        font-size: 26px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+}
