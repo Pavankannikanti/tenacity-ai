@@ -1,22 +1,18 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import TemplateGallery from "./TemplateGallery";
 
 const Dashboard: React.FC = () => {
   const navigate = useNavigate();
-  const { currentUser, loading } = useAuth();
-
-  // Temporarily disabled for development - mock user is always set
-  // useEffect(() => {
-  //   if (!loading && !currentUser) {
-  //     navigate("/login");
-  //   }
-  // }, [currentUser, loading, navigate]);
+  const { loading } = useAuth();
 
   if (loading) {
     return <div>Loading...</div>;
   }
+
+  // Mock data for existing resumes (empty for now to show empty state, or populate to show list)
+  // For this task, I'll show the empty state with a "New Resume" button as requested
+  const resumes: Array<{ id: string, title: string, date: string }> = [];
 
   return (
     <div className="app-root page">
@@ -33,23 +29,32 @@ const Dashboard: React.FC = () => {
       </header>
 
       <main className="dashboard-main">
-        {/* Mock empty state check */}
-        {true ? (
-          <div className="dashboard-empty-card">
-            <h1 className="dashboard-title">Your resumes</h1>
-            <p className="dashboard-subtitle">
-              Pick a layout that matches your profile. You can edit every detail in the next step.
-            </p>
-            <TemplateGallery showHeading={false} />
-          </div>
-        ) : (
-          <div>
-            <h1 className="dashboard-title">Your resumes</h1>
-            <p className="dashboard-subtitle">
-              You don&apos;t have any resumes yet. Create one to get started.
-            </p>
-          </div>
-        )}
+        <div className="dashboard-content">
+          <h1 className="dashboard-title">Your resumes</h1>
+
+          {resumes.length > 0 ? (
+            <div className="resume-list">
+              {resumes.map(resume => (
+                <div key={resume.id} className="resume-item">
+                  <span>{resume.title}</span>
+                  <span>{resume.date}</span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="dashboard-empty-state">
+              <p className="dashboard-subtitle">
+                You don&apos;t have any resumes yet.
+              </p>
+              <button
+                className="primary-btn"
+                onClick={() => navigate("/templates")}
+              >
+                Create your first resume
+              </button>
+            </div>
+          )}
+        </div>
       </main>
     </div>
   );

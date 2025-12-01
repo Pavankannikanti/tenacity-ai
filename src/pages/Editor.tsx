@@ -61,75 +61,98 @@ const Editor: React.FC = () => {
     let updated = { ...resumeData };
     const lower = text.toLowerCase();
 
-    // Handle "change location to"
-    if (lower.startsWith("change location to ")) {
-      const newLocation = text.substring("change location to ".length).trim();
-      updated = {
-        ...updated,
-        personalDetails: {
-          ...updated.personalDetails,
-          location: newLocation,
-        },
-      };
-    }
+    // --- SKILLS PARSING ---
+    // Matches: "add skill Next.js", "add skills React, Vue", "add Next.js in skills", "add Next.js to skills"
+    const skillsMatch = text.match(/add (.+?) (?:in|to) skills/i)
+      || text.match(/add skills?\s+(.+)/i)
+      || text.match(/add (.+?) skills?/i);
 
-    // Handle "change name to"
-    else if (lower.startsWith("change name to ")) {
-      const newName = text.substring("change name to ".length).trim();
-      updated = {
-        ...updated,
-        personalDetails: {
-          ...updated.personalDetails,
-          fullName: newName,
-        },
-      };
-    }
-
-    // Handle "add skill(s)"
-    else if (lower.startsWith("add skill") || lower.startsWith("add skills")) {
-      let skillText = text.replace(/add skills?/i, "").trim();
+    if (skillsMatch) {
+      let skillText: string = (skillsMatch[1] ?? "").trim();
       skillText = skillText.replace(/^[-•]\s*/, "").trim();
 
-      if (skillText) {
-        const existingList = Array.isArray(updated.skills)
-          ? updated.skills
-          : (updated.skills || "")
-            .split(",")
-            .map((s) => s.trim())
-            .filter(Boolean);
+      // Ensure existing skills is treated as a string array
+      const existingSkills: string[] = updated.skills || [];
 
-        const newSkills = skillText
-          .split(",")
-          .map((s) => s.trim())
-          .filter(Boolean);
+      const newSkills = skillText
+        .split(/[,/]| and /i)
+        .map((s: string) => s.trim())
+        .filter((s: string) => s.length > 0);
 
+      if (existingSkills.length === 0) {
+        updated.skills = newSkills;
+      } else {
+        // Merge and deduplicate
         const merged = [
-          ...existingList,
+          ...existingSkills,
           ...newSkills.filter(
-            (skill) =>
-              !existingList.some((ex) => ex.toLowerCase() === skill.toLowerCase())
-          ),
+            (skill: string) => !existingSkills.some((ex: string) => ex.toLowerCase() === skill.toLowerCase())
+          )
         ];
-
         updated.skills = merged;
       }
     }
 
-    // Handle "add experience" or "add bullet"
-    else if (lower.includes("add experience") || lower.includes("add bullet")) {
-      const bulletText = text.replace(/add (experience|bullet) (for|about)?/i, "").trim();
-      if (bulletText && updated.experience.length > 0) {
-        updated = {
-          ...updated,
-          experience: updated.experience.map((exp, idx) =>
-            idx === 0
-              ? {
-                ...exp,
-                description: exp.description + "\n• " + bulletText,
-              }
-              : exp
-          ),
-        };
+    // --- PERSONAL DETAILS ---
+    // Change location
+    else if (lower.startsWith("change location to ")) {
+      const newLocation = text.substring("change location to ".length).trim();
+      updated.personalDetails.location = newLocation;
+    }
+    // Change name
+    else if (lower.startsWith("change name to ")) {
+      const newName = text.substring("change name to ".length).trim();
+      updated.personalDetails.fullName = newName;
+    }
+    // Change email
+    else if (lower.startsWith("change email to ")) {
+      const newEmail = text.substring("change email to ".length).trim();
+      updated.personalDetails.email = newEmail;
+    }
+
+    // --- SUMMARY ---
+    else if (lower.startsWith("replace summary with") || lower.startsWith("update summary")) {
+      const summaryMatch = text.match(/(?:replace|update) summary (?:with|to)?[:\s]*(.+)/i);
+      if (summaryMatch && summaryMatch[1]) {
+        updated.summary = summaryMatch[1].trim();
+      }
+    }
+
+    // --- EXPERIENCE ---
+    // "Add bullet: ..." or "Add another bullet in experience"
+    else if (lower.includes("add bullet") || lower.includes("add experience")) {
+      const bulletMatch = text.match(/add (?:another )?(?:bullet|experience)(?: (?:for|in|to) experience)?[:\s]*(.+)/i);
+      if (bulletMatch && bulletMatch[1] && updated.experience.length > 0) {
+        const bulletText = bulletMatch[1].trim();
+        // Add to the first experience item for now
+        updated.experience = updated.experience.map((exp, idx) =>
+          idx === 0
+            ? { ...exp, description: exp.description + "\n• " + bulletText }
+            : exp
+        );
+      }
+    }
+
+    // --- EDUCATION ---
+    // "Add high school 90% in education" or "Add education: BSc Computer Science"
+    else if (lower.includes("add education") || lower.includes("in education")) {
+      const eduMatch = text.match(/add (.+?) (?:in|to) education/i) || text.match(/add education[:\s]*(.+)/i);
+      if (eduMatch && eduMatch[1]) {
+        const eduText = eduMatch[1].trim();
+        // Add a new education item
+        updated.education = [
+          ...updated.education,
+          {
+            id: `edu${Date.now()}`,
+            degree: eduText,
+            school: "School Name", // Placeholder
+            location: "",
+            startDate: "",
+            endDate: "",
+            current: false,
+            description: ""
+          }
+        ];
       }
     }
 

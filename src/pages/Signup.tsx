@@ -6,8 +6,8 @@ const Signup: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simple mock: navigate back to homepage after signup
-    navigate("/");
+    // Simple mock: navigate to dashboard after signup
+    navigate("/dashboard");
   };
 
   return (

@@ -21,11 +21,7 @@ const App: React.FC = () => {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route
             path="/templates"
-            element={
-              <div className="page">
-                <TemplateGallery />
-              </div>
-            }
+            element={<TemplateGallery />}
           />
           <Route path="/editor" element={<Editor />} />
         </Routes>

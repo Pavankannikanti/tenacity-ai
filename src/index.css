@@ -201,14 +201,8 @@ body {
 }
 
 /* Editor Layout */
-.editor-page {
-  display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-  gap: 28px;
-  align-items: flex-start;
-  width: 100%;
-  max-width: 1100px;
-}
+/* Editor Layout */
+/* .editor-page definition moved to Editor shell section */
 
 .editor-sidebar {
   animation: cardFadeUp 0.35s var(--ease-smooth);
@@ -432,9 +426,15 @@ body {
 }
 
 /* Editor shell */
+/* Editor shell */
 .editor-page {
   min-height: 100vh;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1100px;
   background-color: #f7f9f9;
 }
 

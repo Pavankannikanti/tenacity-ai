@@ -47,11 +47,7 @@ const SAMPLE_DATA: ResumeData = {
     projects: [],
 };
 
-interface TemplateGalleryProps {
-    showHeading?: boolean;
-}
-
-const TemplateGallery: React.FC<TemplateGalleryProps> = ({ showHeading = true }) => {
+const TemplateGallery: React.FC = () => {
     const navigate = useNavigate();
 
     const handleSelect = (templateId: TemplateId) => {
@@ -59,8 +55,15 @@ const TemplateGallery: React.FC<TemplateGalleryProps> = ({ showHeading = true })
     };
 
     return (
-        <div className="template-gallery">
-            {showHeading && (
+        <div className="app-root page">
+            <header className="nav">
+                <div className="nav-left">
+                    <span className="logo-dot" />
+                    <span className="logo-text">Tenacity AI</span>
+                </div>
+            </header>
+
+            <div className="template-gallery-container">
                 <div className="template-gallery-header">
                     <h1>Choose a template</h1>
                     <p>
@@ -68,27 +71,27 @@ const TemplateGallery: React.FC<TemplateGalleryProps> = ({ showHeading = true })
                         next.
                     </p>
                 </div>
-            )}
 
-            <div className="template-grid">
-                {(Object.keys(TEMPLATE_LABELS) as TemplateId[]).map((id) => {
-                    const TemplateComponent = TEMPLATE_COMPONENTS[id];
+                <div className="template-grid">
+                    {(Object.keys(TEMPLATE_LABELS) as TemplateId[]).map((id) => {
+                        const TemplateComponent = TEMPLATE_COMPONENTS[id];
 
-                    return (
-                        <button
-                            key={id}
-                            className="template-card"
-                            onClick={() => handleSelect(id)}
-                        >
-                            <div className="template-thumbnail">
-                                <TemplateComponent data={SAMPLE_DATA} />
-                            </div>
-                            <div className="template-card-footer">
-                                <span>{TEMPLATE_LABELS[id]}</span>
-                            </div>
-                        </button>
-                    );
-                })}
+                        return (
+                            <button
+                                key={id}
+                                className="template-card"
+                                onClick={() => handleSelect(id)}
+                            >
+                                <div className="template-thumbnail">
+                                    <TemplateComponent data={SAMPLE_DATA} />
+                                </div>
+                                <div className="template-card-footer">
+                                    <span>{TEMPLATE_LABELS[id]}</span>
+                                </div>
+                            </button>
+                        );
+                    })}
+                </div>
             </div>
         </div>
     );
